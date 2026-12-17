@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="ka"><head><meta charset="utf-8"><title>AI სწავლობს ქართულს</title>
+<meta name="claude:search" content="Animated 16:9 video in Georgian: a student asks an AI a question in a chat, the AI answers with many Georgian mistakes highlighted in red, and the student types corrections until the AI learns. Deep blue glassmorphism style with a glowing 3D orb, 3-2-1 quiz, database update and sound effects. Player with play, restart, sound and scene buttons.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:#050a1c;font-family:'Noto Sans Georgian',system-ui,sans-serif;color:#eaf0ff;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:12px}
+#st{container-type:inline-size;width:min(100%,calc((100vh - 110px)*16/9));aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:14px;background:radial-gradient(120% 90% at 20% 10%,#16307a,#0a1540 50%,#030716)}
+#hd{position:absolute;inset:0 0 auto;height:6cqw;display:flex;align-items:center;justify-content:space-between;padding:0 3cqw;font-size:1.7cqw;font-weight:700}
+#hd span{opacity:.6;font-weight:400}
+#tt{position:absolute;left:37cqw;font-size:2.2cqw;font-weight:900;color:#8fb4ff}
+#orb{position:absolute;left:6cqw;top:50%;width:22cqw;height:22cqw;margin-top:-11cqw;border-radius:50%;--c:80,140,255;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(var(--c),.95) 22%,rgba(var(--c),.55) 55%,rgba(5,10,40,.95) 100%);box-shadow:0 0 6cqw rgba(var(--c),.7),inset -2cqw -2cqw 4cqw rgba(0,0,30,.6);animation:fl 3s ease-in-out infinite}
+#orb::after{content:"";position:absolute;inset:-2cqw;border-radius:50%;border:.3cqw solid rgba(var(--c),.45);animation:rg 1.6s infinite}
+#orb[data-s=sp]{animation:pu .5s ease-in-out infinite alternate}
+#orb[data-s=bad]{--c:255,40,70;animation:sh .4s}
+#orb[data-s=ok]{--c:20,220,150;animation:pu 1s ease-in-out infinite alternate}
+#cap{position:absolute;left:6cqw;width:22cqw;top:calc(50% + 12.5cqw);text-align:center;font-size:1.6cqw;opacity:.7}
+@keyframes fl{50%{transform:translateY(-1.2cqw)}}
+@keyframes pu{to{transform:scale(1.08)}}
+@keyframes rg{from{transform:scale(.85);opacity:1}to{transform:scale(1.3);opacity:0}}
+@keyframes sh{25%{transform:translateX(-1cqw)}75%{transform:translateX(1cqw)}}
+@keyframes in{from{opacity:0;transform:translateY(1.5cqw)}}
+@keyframes bl{50%{opacity:0}}
+#ch{position:absolute;left:37cqw;width:58cqw;top:6.5cqw;bottom:10.5cqw;overflow:hidden;display:flex;flex-direction:column;gap:1.5cqw;scroll-behavior:smooth}
+.u,.m,#ib{background:rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.2)}
+.u,.m{padding:1.2cqw 2cqw;border-radius:2cqw;animation:in .4s}
+.u{align-self:flex-end;max-width:80%;background:rgba(92,140,255,.18);font-size:2cqw}
+.u small{display:block;font-size:1.2cqw;opacity:.6;margin-bottom:.3cqw}
+.t{font-size:2.1cqw;line-height:1.55}
+.t.g::after{content:'●';margin-left:.4cqw;font-size:1.6cqw}
+.hl{color:#ff6b81;background:rgba(255,70,100,.18);border-radius:.4cqw;text-decoration:underline wavy #ff6b81;animation:sh .4s}
+.fx{color:#3dffb0;background:rgba(61,255,176,.15);border-radius:.4cqw}
+.u s{color:#ff6b81}.u b,.cc b{color:#3dffb0}.cc s{color:#ff6b81}
+.cc{display:none;margin-top:1cqw;padding:1cqw 1.6cqw;border-radius:1.4cqw;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);width:fit-content;font-size:2cqw}
+.cc.v{display:block;animation:in .4s}
+.qc{margin-top:1cqw;display:flex;align-items:center;gap:4cqw;font-size:3cqw;font-weight:900;padding:1cqw 2cqw;border-radius:1.4cqw;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);width:fit-content}
+.qc b{color:#ffd166;font-size:4cqw}
+.pg{height:.9cqw;border-radius:1cqw;background:rgba(255,255,255,.15);margin-top:1cqw;overflow:hidden}
+.pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5c8cff,#3dffb0);transition:width .35s linear}
+#ib{position:absolute;left:37cqw;width:58cqw;bottom:2.2cqw;height:6cqw;border-radius:3cqw;display:flex;align-items:center;gap:1.5cqw;padding:0 1cqw 0 2.2cqw;font-size:2cqw}
+#in{flex:1;white-space:nowrap;overflow:hidden}
+#in:empty::before{content:'მისწერეთ AI-ს...';opacity:.5}
+#in:not(:empty)::after{content:'';display:inline-block;width:.18cqw;height:2.2cqw;background:#fff;vertical-align:middle;margin-left:.2cqw;animation:bl 1s steps(2) infinite}
+#sb{width:4cqw;height:4cqw;border-radius:50%;background:rgba(255,255,255,.25);color:#0a1540;display:grid;place-items:center;font-size:2.4cqw;font-weight:700;transition:.15s}
+#sb.a{background:#fff}#sb.p{background:#3dffb0;transform:scale(.8)}
+#pb{position:absolute;left:0;bottom:0;height:.5cqw;width:0;background:linear-gradient(90deg,#5c8cff,#3dffb0)}
+#en{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5cqw;background:rgba(3,7,22,.92);opacity:0;pointer-events:none;transition:opacity 1s}
+#en.on{opacity:1}
+#en h1{font-size:6cqw;font-weight:900;background:linear-gradient(90deg,#8fb4ff,#3dffb0);-webkit-background-clip:text;background-clip:text;color:transparent}
+#en p{font-size:3cqw;color:#3dffb0;font-weight:700}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+button{font:inherit;color:#eaf0ff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:.5em 1.2em;border-radius:99px;cursor:pointer}
+button.on{background:#3b6cff;border-color:#8fb4ff}
+#mu.off{opacity:.45;text-decoration:line-through}
+#st::before{content:'';position:absolute;inset:-12cqw;pointer-events:none;background:radial-gradient(circle at 78% 8%,rgba(80,120,255,.32),transparent 38%),radial-gradient(circle at 12% 95%,rgba(61,255,176,.13),transparent 32%),radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.6px) 0 0/9cqw 9cqw,radial-gradient(rgba(143,180,255,.4) 1px,transparent 1.6px) 4cqw 6cqw/14cqw 14cqw;animation:dr 40s ease-in-out infinite alternate}
+@keyframes dr{to{transform:translate(4cqw,3cqw)}}
+#orb::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0,rgba(255,255,255,.28) 12%,transparent 35%);mix-blend-mode:screen;animation:rot 7s linear infinite}
+@keyframes rot{to{transform:rotate(1turn)}}
+#orb[data-s=sp]::after{animation-duration:.8s}
+#cap::before{content:'';position:absolute;left:12%;right:12%;top:-1.6cqw;height:1.3cqw;border-radius:50%;background:radial-gradient(rgba(80,140,255,.55),transparent 70%)}
+#hd div::before{content:'';display:inline-block;width:.9cqw;height:.9cqw;border-radius:50%;background:#3dffb0;margin-right:.8cqw;box-shadow:0 0 1cqw #3dffb0}
+#tt{font-size:2.6cqw;animation:pop .8s}
+@keyframes pop{from{opacity:0;transform:translateY(-1cqw) scale(.9)}}
+.m{border-left:.35cqw solid #5c8cff;box-shadow:0 1cqw 3cqw rgba(0,0,0,.25)}
+.u{background:linear-gradient(135deg,rgba(92,140,255,.35),rgba(92,140,255,.12));box-shadow:0 1cqw 3cqw rgba(0,0,0,.25)}
+.hl{box-shadow:0 0 1.2cqw rgba(255,70,100,.6)}
+.fx{box-shadow:0 0 1.2cqw rgba(61,255,176,.5)}
+#ib{box-shadow:0 1cqw 4cqw rgba(0,0,0,.35)}
+#fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqw;padding:3cqw 5cqw;background:rgba(3,7,22,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .8s}
+#fin.on{opacity:1}
+#fin h2{font-size:4cqw;font-weight:900;background:linear-gradient(90deg,#8fb4ff,#3dffb0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:1cqw 1.6cqw;width:100%}
+.r{padding:.8cqw 1.4cqw;border-radius:1.2cqw;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);font-size:1.7cqw}
+#fin.on .r{animation:in .5s backwards;animation-delay:calc(var(--i)*.25s)}
+.r s{color:#ff6b81}.r b{color:#3dffb0}
+.sr{display:flex;align-items:center;gap:1.2cqw;font-size:1.9cqw}
+.sr i{font-style:normal;font-weight:700;padding:.6cqw 1.6cqw;border-radius:99px;background:rgba(92,140,255,.25);border:1px solid #8fb4ff}
+#fin p{font-size:2.6cqw;color:#3dffb0;font-weight:700}
+#fin small{font-size:1.6cqw;opacity:.6}
+.sr{gap:2.5cqw;font-size:3.2cqw}.sr i{padding:1.2cqw 3.5cqw}#fin h2{font-size:5cqw}
+#fin.on .sr i{animation:in .6s backwards}#fin.on .sr i+i{animation-delay:.3s}
+</style></head><body>
+<div id="st"><div id="hd"><div>ქართული AI <span>⌄</span></div></div><div id="tt" style="top:2cqw"></div><div id="orb"></div><div id="cap">AI-ასისტენტი</div><div id="ch"></div><div id="ib"><div id="in"></div><div id="sb">↑</div></div><div id="pb"></div><div id="en" class="on"><h1>AI სწავლობს ქართულს</h1><p>#არაბარბარიზმებს</p></div><div id="fin"></div></div>
+<div class="ctl"><button id="pp">ჩართვა</button><button id="rs">თავიდან</button><button id="mu">ხმა</button><span style="width:8px"></span><button data-k="0">1</button><button data-k="1">2</button><button data-k="2">3</button><button data-k="3">4</button></div>
+<script>
+const $=s=>document.querySelector(s),ch=$('#ch'),orb=$('#orb'),en=$('#en'),tt=$('#tt'),pb=$('#pb'),pp=$('#pp'),inp=$('#in'),sb=$('#sb'),B=[...document.querySelectorAll('[data-k]')];
+const SC=[
+{n:'ფარული აბსურდი',d:15,q:'დამიწერე მოკლე განცხადება კონცერტის გადადების შესახებ',a:['კონცერტი გადაიდო ','უამინდობის წყალობით','. ახალგაზრდა მომღერლისთვის ეს იყო ','პირველი დებიუტი',' სცენაზე.'],f:[['უამინდობის წყალობით','უამინდობის გამო'],['პირველი დებიუტი','დებიუტი']]},
+{n:'პარონიმები და თანდებულები',d:20,q:'დამიწერე მოკლე ახალი ამბავი მაღაზიის გახსნაზე',a:['დირექტორმა სტუმრებს ','მადლობა მოუხადა','. ახალი მოდელის შეძენა ','სრულიად შესაძლებელია',' უკვე დღეს, ','საუკეთესო ფასში','.'],f:[['მადლობა მოუხადა','მადლობა გადაუხადა'],['სრულიად შესაძლებელია','სავსებით შესაძლებელია'],['საუკეთესო ფასში','საუკეთესო ფასად']]},
+{n:'რთული გრამატიკა',d:17,q:'დამიწერე ორი წინადადება ბიბლიოთეკის შესახებ',a:['ხვალიდან ყველა მკითხველს წიგნებით ','ვუზრუნველყოფ','. გუშინ ','ერთი და იგივე წიგნმა',' ორი სტუდენტი დააინტერესა.'],f:[['ვუზრუნველყოფ','უზრუნველვყოფ'],['ერთი და იგივე წიგნმა','ერთმა და იმავე წიგნმა']]},
+{n:'ინტერაქტიული ფინალი',d:23}];
+const R=['გმადლობთ, გავასწორე!','მართალი ხართ!','ახლა გავიგე!'];
+const fin=$('#fin');fin.innerHTML='<h2>წყაროები</h2><div class=sr><i>errata.ge</i><i>barbarisms.ge</i></div>';
+let T=0,i=0,pl=0,last=0,au,mu=0,E=[],ST=[],TOT=0,S=0;
+const P=(t,f)=>E.push([t,f]),sc=()=>ch.scrollTop=1e5,last_=()=>ch.lastElementChild,set=s=>orb.dataset.s=s;
+function bp(f,d,ty,v,t0){if(!au||mu)return;let c=au.currentTime+(t0||0),o=au.createOscillator(),g=au.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,c);g.gain.exponentialRampToValueAtTime(.001,c+d);o.connect(g);g.connect(au.destination);o.start(c);o.stop(c+d)}
+const er=()=>{bp(170,.35,'sawtooth',.12);bp(120,.35,'sawtooth',.1,.12)},ok=()=>{bp(660,.15,'triangle',.15);bp(990,.3,'triangle',.15,.13)},tk=()=>bp(1100,.06,'square',.07);
+const add=(r,h)=>{let d=document.createElement('div');d.className=r;d.innerHTML=h;ch.append(d);sc();return d};
+const C=(x,y)=>'<div class=cc>❌ <s>'+x+'</s> → ✅ <b>'+y+'</b></div>';
+const am=(c,np)=>{np=np||1;let h='';for(let j=0;j<2*np+1;j++)h+='<span'+(j%2?' class=bad':'')+'></span>';set('sp');return add('m','<div class="t g">'+h+'</div>'+(c||''))};
+const hl=(m,j)=>{m.querySelectorAll('.bad')[j||0].classList.add('hl');set('bad');er()};
+const cc=m=>{m.querySelector('.cc').classList.add('v');set('ok');ok();sc()};
+const sm=(t,p)=>{let L=p.join('').length;for(let k=1;k<=L;k++)P(t+k*.03,()=>{let s=last_().querySelectorAll('.t span'),r=k;p.forEach((x,j)=>{s[j].textContent=x.slice(0,Math.max(0,r));r-=x.length});sc()});P(t+L*.03+.05,()=>last_().querySelector('.t').classList.remove('g'))};
+const ty=(t,x,v)=>{let a=Array.from(x);for(let k=1;k<=a.length;k++)P(t+k*v,()=>{inp.textContent=a.slice(0,k).join('');sb.className='a'})};
+const sd=(t,x,h)=>{P(t,()=>{inp.textContent='';sb.className='p';tk();add('u','<small>სტუდენტი</small>'+(h||x))});P(t+.25,()=>sb.className='')};
+SC.forEach((s,k)=>{
+ ST.push(S);const n=S;
+ P(n,()=>{ch.innerHTML='';inp.textContent='';sb.className='';set('');en.classList.remove('on');fin.classList.remove('on');tt.textContent=(k+1)+' · '+s.n;tt.style.animation='none';tt.offsetWidth;tt.style.animation='';B.forEach((b,j)=>b.classList.toggle('on',j==k))});
+ if(s.f){
+  let M,ts=n+.3+s.q.length*.045+.35,bs=ts+.5,te=bs+.05+s.a.join('').length*.03,nf=s.f.length;
+  ty(n+.3,s.q,.045);sd(ts,s.q);
+  P(bs,()=>M=am('',nf));sm(bs+.05,s.a);
+  s.f.forEach((p,j)=>P(te+.3+j*.6,()=>hl(M,j)));
+  const tc=te+.3+nf*.6+.3,dj=Math.min(3.4,(n+s.d-tc-.3)/nf);
+  s.f.forEach((p,j)=>{const x='❌ '+p[0]+' → ✅ '+p[1],t0=tc+j*dj,e=t0+Array.from(x).length*.035+.3;
+   ty(t0,x,.035);sd(e,x,'❌ <s>'+p[0]+'</s> → ✅ <b>'+p[1]+'</b>');
+   P(e+.5,()=>am());sm(e+.55,[R[j%3],'','']);
+   P(e+.6,()=>{let b=M.querySelectorAll('.bad')[j];b.className='bad fx';b.textContent=p[1];set('ok');ok()});
+   P(e+1.9,()=>set(''))});
+ }else{
+  let M;const q4='სწორია თუ არასწორია: ექსპერიმენტალური?',x4='❌ ექსპერიმენტალური → ✅ ექსპერიმენტული';
+  ty(n+.3,q4,.04);sd(n+2.1,q4);
+  P(n+2.6,()=>{set('sp');add('m','<div class=t>ვფიქრობ…</div><div class=qc><span>ექსპერიმენტალური</span><b id=cd>3</b></div>')});
+  [3,2,1].forEach((v,j)=>P(n+3+j,()=>{$('#cd').textContent=v;tk()}));
+  P(n+6,()=>{let c=$('#cd');if(c)c.textContent='';M=am()});sm(n+6.05,['პასუხი: ','სწორია','!']);
+  P(n+6.7,()=>hl(M));
+  ty(n+7,x4,.035);sd(n+8.6,x4,'❌ <s>ექსპერიმენტალური</s> → ✅ <b>ექსპერიმენტული</b>');
+  P(n+9.1,()=>am());sm(n+9.15,[R[1],'','']);
+  P(n+9.2,()=>{let b=M.querySelector('.bad');b.className='bad fx';b.textContent='არასწორია';set('ok');ok()});
+  P(n+10.4,()=>{set('sp');add('m','<div class=t>ბაზის განახლება: errata.ge • barbarisms.ge • #არაბარბარიზმებს</div><div class=pg><i></i></div>')});
+  for(let q=1;q<=10;q++)P(n+10.6+q*.3,()=>{let e=last_().querySelector('.pg i');if(e)e.style.width=q*10+'%'});
+  P(n+13.7,()=>{set('ok');ok()});
+  P(n+14,()=>am(C('ჰეშთეგი','თემსაკვეთი')));sm(n+14.05,['ახლა სუფთად ვლაპარაკობ! დავამატოთ ','ჰეშთეგი','?']);
+  P(n+15.5,()=>hl(last_()));
+  ty(n+15.7,'თემსაკვეთი!',.04);sd(n+16.4,'თემსაკვეთი!');
+  P(n+16.8,()=>cc([...ch.querySelectorAll('.m')].pop()));
+  P(n+17.3,()=>{set('');fin.classList.add('on')});
+ }
+ S+=s.d});
+TOT=S;E.sort((a,b)=>a[0]-b[0]);
+const bt=()=>pp.textContent=pl?'პაუზა':'ჩართვა';
+function run(t){T=t;i=0;while(E[i]&&E[i][0]<t)i++;ch.innerHTML='';inp.textContent='';sb.className='';set('')}
+function f(n){let d=(n-last)/1000;last=n;if(pl){T+=Math.min(d,.1);while(E[i]&&E[i][0]<=T)E[i++][1]();pb.style.width=Math.min(100,T/TOT*100)+'%';if(T>=TOT){pl=0;bt()}}requestAnimationFrame(f)}
+requestAnimationFrame(f);
+const A=()=>{au=au||new(window.AudioContext||window.webkitAudioContext)();if(au.state=='suspended')au.resume()};
+pp.onclick=()=>{A();if(T>=TOT)run(0);pl=!pl;bt()};
+$('#rs').onclick=()=>{A();run(0);pl=1;bt()};
+$('#mu').onclick=e=>{mu=!mu;e.target.classList.toggle('off',mu)};
+B.forEach(b=>b.onclick=()=>{A();run(ST[b.dataset.k]);pl=1;bt()});
+</script></body></html>
